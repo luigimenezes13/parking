@@ -8,6 +8,7 @@ Monitoramento de vagas com reconhecimento de placas, Domain-Driven Design e even
 construído e avaliado em operação real.
 
 [![TCC em PDF](https://img.shields.io/badge/TCC-ler_o_PDF-0b4ea2)](docs/tcc-luigi-bertoli-menezes.pdf)
+[![Apresentação](https://img.shields.io/badge/Defesa-abrir_a_apresentação-0b4ea2)](https://luigimenezes13.github.io/parking/apresentacao/)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-5fa04e?logo=nodedotjs&logoColor=white)
 ![Fastify](https://img.shields.io/badge/Fastify-000000?logo=fastify&logoColor=white)
@@ -217,7 +218,7 @@ Cada serviço fica em um repositório próprio, todos públicos.
 >
 > Luigi Bertoli Menezes · Orientador: Prof. Antonio Paulo Salgado Forster · PUC-Campinas, 2026
 >
-> **[Ler o texto completo (PDF)](docs/tcc-luigi-bertoli-menezes.pdf)**
+> **[Ler o texto completo (PDF)](docs/tcc-luigi-bertoli-menezes.pdf)** · **[Abrir a apresentação da defesa](https://luigimenezes13.github.io/parking/apresentacao/)** (avance com as setas do teclado)
 
 ## English
 
@@ -227,7 +228,7 @@ Parking is the core service of my undergraduate thesis in Computer Engineering a
 
 In a five-minute window with a parked car, 27 of 62 readings (44%) missed the vehicle, yet no space was wrongly released. This is a single case study, with one space and one vehicle, so the results are indicative rather than conclusive.
 
-To try it without any hardware, follow the commands in [Rode em 5 minutos](#rode-em-5-minutos). The [full text](docs/tcc-luigi-bertoli-menezes.pdf) is in Portuguese, with an abstract in English.
+To try it without any hardware, follow the commands in [Rode em 5 minutos](#rode-em-5-minutos). The [full text](docs/tcc-luigi-bertoli-menezes.pdf) is in Portuguese, with an abstract in English. The [defense slides](https://luigimenezes13.github.io/parking/apresentacao/) are also in Portuguese.
 
 ---
 

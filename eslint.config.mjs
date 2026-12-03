@@ -44,6 +44,7 @@ export default [
   {
     ignores: [
       'dist/**',
+      'docs/**',
       'node_modules/**',
       '*.mjs',
       'src/infra/database/types/**',

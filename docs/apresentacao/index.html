@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defesa do TCC</title>
+<link rel="stylesheet" href="design-system/fonts.css">
+<link rel="stylesheet" href="design-system/design-system.css">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="viewport">
+<main class="stage is-instant" id="stage" tabindex="0" aria-roledescription="apresentação">
+
+  <div class="depth depth--ground" aria-hidden="true">
+    <div class="world">
+      <svg viewBox="0 0 3600 2400" preserveAspectRatio="none">
+        <rect class="terrain" x="-2000" y="-2000" width="7600" height="6400"/>
+        <rect class="road" x="-2000" y="2180" width="7600" height="240"/>
+        <path class="road-line" d="M-2000,2300 H5600"/>
+        <rect class="curb" x="120" y="120" width="780" height="1140" rx="30"/>
+        <rect class="pad" x="140" y="140" width="740" height="1100" rx="20"/>
+        <path class="pad-joint" d="M140,1000 H880 M140,140 V1240"/>
+        <path class="spot-line" d="M330,900 V240 H690 V900"/>
+        <rect class="spot-stop" x="400" y="262" width="220" height="24" rx="8"/>
+        <path class="fov" d="M510,1030 L360,700 L660,700 Z"/>
+        <circle class="yard-infra" cx="2500" cy="1000" r="780"/>
+        <circle class="yard-app" cx="2500" cy="1000" r="540"/>
+        <circle class="yard-domain" cx="2500" cy="1000" r="310"/>
+        <rect class="dlq-floor" x="2220" y="1805" width="560" height="150" rx="20"/>
+        <path class="chute" d="M2700,1240 V1800"/>
+        <rect class="plot" x="1380" y="1800" width="260" height="200" rx="16"/>
+        <path class="link" d="M545,1015 C600,880 1150,900 1190,668"/>
+        <polygon class="link-head" points="1190,650 1176,678 1204,678"/>
+        <polygon class="link-head" points="543,1020 566.6,999.3 540.6,988.7"/>
+        <path class="signal" d="M560,1075 C900,1075 1300,1000 1700,1000 L2200,1000"/>
+        <path class="signal-flow" d="M560,1075 C900,1075 1300,1000 1700,1000 L2200,1000"/>
+        <g class="scene-only" data-in="8">
+          <ellipse class="loop" cx="1850" cy="1000" rx="1850" ry="1050"/>
+          <polygon class="loop-head" points="3480,503 3455,429 3406,479"/>
+          <polygon class="loop-head" points="1810,2050 1880,2015 1880,2085"/>
+          <polygon class="loop-head" points="276,447 251,521 202,471"/>
+        </g>
+        <g class="scene-only" data-in="2 18">
+          <rect class="system-outline" x="80" y="20" width="3360" height="2010" rx="120"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="depth depth--objects" aria-hidden="true">
+    <div class="world">
+      <div class="box dot-grid scene-only" data-in="3" data-box="160 415 160 160" data-fill="91"></div>
+      <div class="box dot-grid scene-only" data-in="3" data-box="700 415 160 160" data-fill="63"></div>
+      <div class="box spot-alarm blink scene-only" data-in="4" data-box="330 240 360 660"></div>
+      <div class="box car car--ghost scene-only" data-in="4" data-box="150 390 170 340">
+        <div class="car-plate v4-text--data-sm">FVQ3617</div>
+      </div>
+      <div class="box car" data-box="415 370 190 380">
+        <div class="car-glass-rear"></div>
+        <div class="car-roof"></div>
+        <div class="car-glass-front"></div>
+        <div class="car-mirror car-mirror--left"></div>
+        <div class="car-mirror car-mirror--right"></div>
+        <div class="car-light car-light--left"></div>
+        <div class="car-light car-light--right"></div>
+        <div class="car-plate v4-text--data-sm">FVQ3G17</div>
+      </div>
+      <div class="box crate-side" data-box="1040 487 320 170"></div>
+      <div class="box crate" data-box="1040 475 320 170"></div>
+      <div class="box block" data-box="2051 414 140 90"></div>
+      <div class="box tank" data-box="1958 1392 150 150"></div>
+      <div class="box block" data-box="2360 1315 280 110"></div>
+      <div class="box block block--inverse" data-box="2400 930 200 140"></div>
+      <div class="box" data-box="2240 1822 520 116" data-letters="12"></div>
+      <div class="box readings scene-only" data-in="14" data-box="840 1290 704 176" data-seen="35" data-missed="27"></div>
+      <div class="box pile scene-only" data-in="15" data-box="1290 966 264 84" data-count="27"></div>
+      <div class="box barrier scene-only" data-in="15" data-box="1580 930 24 160"></div>
+      <span class="pulse" style="offset-path: path('M560,1075 C900,1075 1300,1000 1700,1000 L2200,1000');"></span>
+      <span class="pulse" style="offset-path: path('M560,1075 C900,1075 1300,1000 1700,1000 L2200,1000'); animation-delay: -1.8s;"></span>
+    </div>
+  </div>
+
+  <div class="depth depth--wall-infra" aria-hidden="true">
+    <div class="world">
+      <div class="box wall-side wall-side--infra" data-box="1720 232 1560 1560"></div>
+      <div class="box wall wall--infra" data-box="1720 220 1560 1560"><div class="wall-inner"></div></div>
+      <div class="box gate" data-box="1716 955 38 90"></div>
+      <div class="box gate-post" data-box="1712 943 46 14"></div>
+      <div class="box gate-post" data-box="1712 1043 46 14"></div>
+    </div>
+  </div>
+
+  <div class="depth depth--wall-app" aria-hidden="true">
+    <div class="world">
+      <div class="box wall-side wall-side--app" data-box="1960 472 1080 1080"></div>
+      <div class="box wall wall--app" data-box="1960 460 1080 1080"><div class="wall-inner"></div></div>
+      <div class="box gate gate--app" data-box="1956 955 33 90"></div>
+      <div class="box gate-post" data-box="1952 943 41 14"></div>
+      <div class="box gate-post" data-box="1952 1043 41 14"></div>
+    </div>
+  </div>
+
+  <div class="depth depth--wall-domain" aria-hidden="true">
+    <div class="world">
+      <div class="box wall-side wall-side--domain" data-box="2190 702 620 620"></div>
+      <div class="box wall wall--domain" data-box="2190 690 620 620"><div class="wall-inner"></div></div>
+      <div class="box gate" data-box="2186 955 28 90"></div>
+      <div class="box gate-post" data-box="2182 943 36 14"></div>
+      <div class="box gate-post" data-box="2182 1043 36 14"></div>
+    </div>
+  </div>
+
+  <div class="depth depth--tall" aria-hidden="true">
+    <div class="world">
+      <div class="box totem-side" data-box="470 1034 80 80"></div>
+      <div class="box totem" data-box="470 1020 80 80"><div class="totem-column"><div class="totem-lens"></div></div></div>
+    </div>
+  </div>
+
+  <div class="depth depth--labels">
+    <div class="world">
+      <svg class="overlay" viewBox="0 0 3600 2400" preserveAspectRatio="none" aria-hidden="true">
+        <g class="scene-only" data-in="5">
+          <path class="arrow-line" d="M3215,1000 L3012,1000"/>
+          <polygon class="arrow-head" points="2975,1000 3014,977 3014,1023"/>
+          <path class="arrow-line" d="M2950,1000 L2772,1000"/>
+          <polygon class="arrow-head" points="2735,1000 2774,977 2774,1023"/>
+        </g>
+        <g class="scene-only" data-in="6">
+          <path class="arrow-line" d="M1960,960 C1700,900 1450,720 1384,612"/>
+          <polygon class="arrow-head" points="1372,592 1400,612 1370,628"/>
+        </g>
+        <g class="scene-only" data-in="16">
+          <path class="arrow-block" d="M2205,900 L1730,900"/>
+          <polygon class="arrow-block-head" points="1700,900 1735,880 1735,920"/>
+        </g>
+      </svg>
+
+      <div class="label figure label--top" data-in="3" data-at="240 592">
+        <span class="v4-text--data-md figure-number">91 de 100</span>
+        <span class="v4-text--label-md">No dataset do treino</span>
+      </div>
+      <div class="label figure label--top" data-in="3" data-at="780 592">
+        <span class="v4-text--data-md figure-number">63 de 100</span>
+        <span class="v4-text--label-md">Em um dataset que ele não viu</span>
+      </div>
+
+      <span class="label marker v4-text--label-sm" data-in="4" data-at="235 560">1</span>
+      <span class="label marker v4-text--label-sm" data-in="4" data-at="510 325">2</span>
+      <span class="label marker v4-text--label-sm" data-in="4" data-at="790 560">3</span>
+      <span class="label marker v4-text--label-sm" data-in="4" data-at="650 735">4</span>
+      <article class="label label--top card" data-in="4" data-screen="4 270 290">
+        <div class="card-head"><span class="marker v4-text--label-sm">1</span><h2 class="v4-text--heading-sm">FVQ3G17 e FVQ3617</h2></div>
+        <p class="v4-text--body-md">O mesmo carro virou dois na base. Faltava uma política para a leitura incerta.</p>
+      </article>
+      <article class="label label--top card" data-in="4" data-screen="4 270 600">
+        <div class="card-head"><span class="marker v4-text--label-sm">2</span><h2 class="v4-text--heading-sm">A vaga piscava</h2></div>
+        <p class="v4-text--body-md">Livre e ocupada com o carro parado. Um único evento bastava para mudar o estado.</p>
+      </article>
+      <article class="label label--top card" data-in="4" data-screen="4 1330 290">
+        <div class="card-head"><span class="marker v4-text--label-sm">3</span><h2 class="v4-text--heading-sm">Treze horas travada</h2></div>
+        <p class="v4-text--body-md">A invariante impedia reocupar a vaga, e todos os eventos seguintes foram descartados.</p>
+      </article>
+      <article class="label label--top card" data-in="4" data-screen="4 1330 600">
+        <div class="card-head"><span class="marker v4-text--label-sm">4</span><h2 class="v4-text--heading-sm">A placa chegou vazia</h2></div>
+        <p class="v4-text--body-md">A API deixou passar e o domínio recusou. O erro era da fronteira: ela trocou “não li” por um texto vazio.</p>
+      </article>
+
+      <article class="label label--top card" style="--card-width: 20rem;" data-in="5" data-screen="5 280 290">
+        <div class="card-head"><span data-icon="boxes"></span><h2 class="v4-text--heading-sm">Domain-Driven Design</h2></div>
+        <p class="v4-text--body-md">A maior complexidade está no domínio, não na técnica.</p>
+        <ul class="tenets">
+          <li><span class="v4-text--label-md">Linguagem ubíqua</span><span class="v4-text--body-sm">Um vocabulário só, na conversa e no código.</span></li>
+          <li><span class="v4-text--label-md">Bounded context</span><span class="v4-text--body-sm">O modelo só vale dentro da fronteira.</span></li>
+          <li><span class="v4-text--label-md">Anti-Corruption Layer</span><span class="v4-text--body-sm">A fronteira traduz o que vem de fora.</span></li>
+          <li><span class="v4-text--label-md">Agregado</span><span class="v4-text--body-sm">A regra mora na raiz e ninguém a contorna.</span></li>
+        </ul>
+        <span class="v4-text--caption muted">Evans, 2003</span>
+      </article>
+      <article class="label label--top card" style="--card-width: 20rem;" data-in="5" data-screen="5 1320 290">
+        <div class="card-head"><span data-icon="layers"></span><h2 class="v4-text--heading-sm">Clean Architecture</h2></div>
+        <p class="v4-text--body-md">A estrutura decide quanto custa mudar depois.</p>
+        <ul class="tenets">
+          <li><span class="v4-text--label-md">Regra de dependência</span><span class="v4-text--body-sm">O código aponta para dentro, para o domínio.</span></li>
+          <li><span class="v4-text--label-md">Política e detalhe</span><span class="v4-text--body-sm">Banco, web e reconhecedor são detalhes.</span></li>
+          <li><span class="v4-text--label-md">Fronteiras adiam decisões</span><span class="v4-text--body-sm">A infraestrutura muda sem tocar a regra.</span></li>
+          <li><span class="v4-text--label-md">Testabilidade</span><span class="v4-text--body-sm">Roda sem banco, sem rede e sem câmera.</span></li>
+        </ul>
+        <span class="v4-text--caption muted">Martin, 2017</span>
+      </article>
+      <div class="label pin pin--stacked" data-in="5" data-at="2500 340"><div class="pin-lines"><span class="v4-text--label-md">Infraestrutura</span><span class="v4-text--label-sm">detalhes</span></div></div>
+      <div class="label pin pin--stacked" data-in="5" data-at="2500 575"><div class="pin-lines"><span class="v4-text--label-md">Aplicação</span><span class="v4-text--label-sm">casos de uso</span></div></div>
+      <div class="label pin pin--strong pin--stacked" data-in="5" data-at="2500 835"><div class="pin-lines"><span class="v4-text--label-md">Domínio</span><span class="v4-text--label-sm">política</span></div></div>
+      <div class="label label--top wire" data-in="5" data-at="2975 1050"><span class="v4-text--label-sm">as dependências</span><span class="v4-text--label-sm muted">apontam para dentro</span></div>
+
+      <article class="label label--bottom card card--narrow" data-in="6" data-screen="6 775 232">
+        <div class="card-head"><span data-icon="cpu"></span><h2 class="v4-text--heading-sm">Inteligência artificial</h2></div>
+        <p class="v4-text--body-md">Detecção, OCR e confiança.</p>
+      </article>
+      <article class="label label--bottom card" data-in="6" data-screen="6 1150 140">
+        <div class="card-head"><span data-icon="layers"></span><h2 class="v4-text--heading-sm">Aplicação</h2></div>
+        <p class="v4-text--body-md">Domínio, regras e invariantes.</p>
+      </article>
+      <div class="label label--top pin pin--strong" data-in="6" data-screen="6 783 655"><span data-icon="arrow-right"></span><span class="v4-text--label-md">A aplicação consome a IA. Nunca o contrário.</span></div>
+      <div class="label label--end wire" data-in="6" data-screen="6 712 352"><span class="v4-text--label-sm">HTTP · imagem do quadro</span></div>
+      <div class="label label--start wire" data-in="6" data-screen="6 735 400"><span class="v4-text--label-sm">JSON · placa e confiança</span></div>
+      <div class="label label--top wire" data-in="6" data-screen="6 770 470"><span class="v4-text--label-sm">HTTP · POST /events</span><span class="v4-text--label-sm muted">evento do contrato, em JSON</span></div>
+      <div class="label label--bottom wire" data-in="6" data-screen="6 1092 600"><span class="v4-text--label-sm">PostgreSQL</span><span class="v4-text--label-sm muted">banco de dados</span></div>
+      <div class="label label--start wire" data-in="6" data-screen="6 1162 236"><span class="v4-text--label-sm">RabbitMQ · fila</span></div>
+      <div class="label label--top wire" data-in="6" data-screen="6 981 478"><span class="v4-text--label-sm">ACL</span><span class="v4-text--label-sm muted">traduz o evento</span></div>
+      <div class="label label--end wire" data-in="6" data-screen="6 1158 784"><span class="v4-text--label-sm">DLQ</span><span class="v4-text--label-sm muted">recusas, com o motivo</span></div>
+      <div class="label label--top wire wire--quiet" data-in="6" data-screen="6 1269 486"><span class="v4-text--label-sm">domain events</span><span class="v4-text--label-sm muted">só a raiz emite</span></div>
+
+      <article class="label label--bottom card" data-in="7" data-screen="7 811 320">
+        <div class="card-head"><span class="v4-badge v4-badge--strong--neutral">PP3</span></div>
+        <h2 class="v4-text--heading-sm">Quando um bounded context merece virar serviço, e quando não?</h2>
+      </article>
+      <article class="label label--bottom card" data-in="7" data-screen="7 1357 230">
+        <div class="card-head"><span class="v4-badge v4-badge--strong--neutral">PP2</span></div>
+        <h2 class="v4-text--heading-sm">Domínio, camadas e contextos sustentam manutenibilidade, escalabilidade e governança?</h2>
+      </article>
+      <article class="label label--top card" data-in="7" data-screen="7 1000 600">
+        <div class="card-head"><span class="v4-badge v4-badge--strong--neutral">PP1</span></div>
+        <h2 class="v4-text--heading-sm">Como impedir que os erros do modelo corrompam o estado do negócio?</h2>
+      </article>
+
+      <article class="label label--bottom card card--narrow" data-in="8" data-screen="8 1080 140">
+        <div class="card-head"><span class="v4-badge v4-badge--filled--neutral">01</span><h2 class="v4-text--heading-sm">Problema</h2></div>
+        <p class="v4-text--body-md">O que a operação revela.</p>
+      </article>
+      <article class="label label--end label--top card card--narrow" data-in="8" data-screen="8 1580 610">
+        <div class="card-head"><span class="v4-badge v4-badge--filled--neutral">02</span><h2 class="v4-text--heading-sm">Projeto</h2></div>
+        <p class="v4-text--body-md">A construção do artefato.</p>
+      </article>
+      <article class="label label--start label--top card card--narrow" data-in="8" data-screen="8 580 610">
+        <div class="card-head"><span class="v4-badge v4-badge--filled--neutral">03</span><h2 class="v4-text--heading-sm">Avaliação</h2></div>
+        <p class="v4-text--body-md">Em campo, com veículos reais.</p>
+      </article>
+      <div class="label label--top pin" data-in="8" data-screen="8 1098 762"><span data-icon="iteration-cw"></span><span class="v4-text--label-md">Cada volta é uma sprint de duas semanas</span></div>
+      <span class="label marker v4-text--label-sm" data-in="8" data-at="2500 1370">1</span>
+      <span class="label marker v4-text--label-sm" data-in="8" data-at="2300 1880">2</span>
+      <span class="label marker v4-text--label-sm" data-in="8" data-at="1200 560">3</span>
+      <span class="label marker v4-text--label-sm" data-in="8" data-at="510 1060">4</span>
+      <span class="label marker v4-text--label-sm" data-in="8" data-at="2200 1000">5</span>
+
+      <article class="label label--bottom card card--narrow" data-in="9" data-screen="9 1250 300">
+        <div class="card-head"><h2 class="v4-text--heading-sm">Parking Management</h2><span class="v4-badge v4-badge--border--neutral">Central</span></div>
+        <p class="v4-text--body-md">Vagas, sessões e veículos. É o núcleo do backend.</p>
+      </article>
+      <article class="label label--bottom card card--narrow" data-in="9" data-screen="9 714 180">
+        <div class="card-head"><h2 class="v4-text--heading-sm">Recognition</h2><span class="v4-badge v4-badge--border--neutral">Apoio</span></div>
+        <p class="v4-text--body-md">Detecção e leitura de placa. Fica fora do domínio.</p>
+      </article>
+      <article class="label label--start card card--narrow" data-in="9" data-screen="9 1215 526">
+        <div class="card-head"><h2 class="v4-text--heading-sm">Activity</h2><span class="v4-badge v4-badge--border--neutral">Apoio</span></div>
+        <p class="v4-text--body-md">Projeção dos fatos para o painel. Emergiu na implementação.</p>
+      </article>
+      <article class="label label--start card card--narrow" data-in="9" data-screen="9 875 706">
+        <div class="card-head"><h2 class="v4-text--heading-sm">Identity &amp; Access</h2><span class="v4-badge v4-badge--border--neutral">Genérico</span></div>
+        <p class="v4-text--body-md">Usuários e autenticação. Ficou fora do recorte.</p>
+      </article>
+
+      <div class="label sheet" data-in="10" data-screen="10 1000 455">
+        <div class="sheet-columns" style="grid-template-columns: 17rem 26rem;">
+          <div class="aggregate">
+            <span class="v4-text--label-sm muted">Fronteira de consistência</span>
+            <div class="aggregate-root">
+              <span class="v4-text--label-sm">Raiz do agregado</span>
+              <span class="v4-text--heading-sm">Sessão de estacionamento</span>
+              <span class="v4-text--data-sm">enter · assignSpot · releaseSpot · finish</span>
+            </div>
+            <span class="v4-text--label-sm muted">Referência por id</span>
+            <div class="chips">
+              <span class="v4-badge v4-badge--filled--neutral">Veículo</span>
+              <span class="v4-badge v4-badge--filled--neutral">Vaga</span>
+              <span class="v4-badge v4-badge--filled--neutral">Estacionamento</span>
+              <span class="v4-badge v4-badge--filled--neutral">Motorista</span>
+            </div>
+            <div class="v4-separator"><div class="v4-separator__line v4-separator__line--solid"></div></div>
+            <span class="v4-text--label-sm muted">Raiz do agregado</span>
+            <span class="v4-text--heading-sm">Câmera</span>
+            <span class="v4-text--body-sm muted">Ciclo de vida próprio: não acopla a permanência do veículo ao equipamento.</span>
+          </div>
+          <table class="v4-table rules">
+            <thead>
+              <tr class="v4-table__row"><th class="v4-table__head-cell" colspan="2">Sete invariantes</th></tr>
+            </thead>
+            <tbody>
+              <tr class="v4-table__row"><td class="v4-table__cell v4-table__cell--sm"><span class="v4-text--data-sm rule-id">RN1</span></td><td class="v4-table__cell v4-table__cell--sm">Um veículo não pode ter mais de uma sessão ativa simultaneamente.</td></tr>
+              <tr class="v4-table__row"><td class="v4-table__cell v4-table__cell--sm"><span class="v4-text--data-sm rule-id">RN2</span></td><td class="v4-table__cell v4-table__cell--sm">Uma vaga não pode estar associada a mais de uma sessão ativa.</td></tr>
+              <tr class="v4-table__row"><td class="v4-table__cell v4-table__cell--sm"><span class="v4-text--data-sm rule-id">RN3</span></td><td class="v4-table__cell v4-table__cell--sm">O horário de saída só existe quando a sessão está encerrada.</td></tr>
+              <tr class="v4-table__row"><td class="v4-table__cell v4-table__cell--sm"><span class="v4-text--data-sm rule-id">RN4</span></td><td class="v4-table__cell v4-table__cell--sm">Uma sessão ativa não pode ser transferida de vaga.</td></tr>
+              <tr class="v4-table__row"><td class="v4-table__cell v4-table__cell--sm"><span class="v4-text--data-sm rule-id">RN5</span></td><td class="v4-table__cell v4-table__cell--sm">Uma sessão encerrada não pode ser encerrada novamente. <span class="v4-badge v4-badge--border--warning">Veio da operação</span></td></tr>
+              <tr class="v4-table__row"><td class="v4-table__cell v4-table__cell--sm"><span class="v4-text--data-sm rule-id">RN6</span></td><td class="v4-table__cell v4-table__cell--sm">Veículo e vaga de uma sessão são atribuídos uma única vez. <span class="v4-badge v4-badge--border--warning">Veio da operação</span></td></tr>
+              <tr class="v4-table__row v4-table__row--no-border"><td class="v4-table__cell v4-table__cell--sm"><span class="v4-text--data-sm rule-id">RN7</span></td><td class="v4-table__cell v4-table__cell--sm">A liberação de vaga exige que a sessão tenha vaga associada. <span class="v4-badge v4-badge--border--warning">Veio da operação</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="label figure figure--wrap label--top" style="--figure-width: 13rem;" data-in="11" data-screen="11 757 520">
+        <span class="v4-text--label-lg figure-number">Borda · Vehicle Service</span>
+        <span class="v4-text--label-md">Raspberry Pi e câmera. Captura e decide as transições.</span>
+      </div>
+      <div class="label figure figure--wrap label--bottom" style="--figure-width: 18.5rem;" data-in="11" data-screen="11 1065 186">
+        <span class="v4-text--label-lg figure-number">Infraestrutura · Recognition Service</span>
+        <span class="v4-text--label-md">Contêiner sem estado. Entra o quadro, saem placa e confiança.</span>
+      </div>
+      <div class="label figure figure--wrap label--end label--bottom" style="--figure-width: 13rem;" data-in="11" data-screen="11 1560 186">
+        <span class="v4-text--label-lg figure-number">Domínio · Parking</span>
+        <span class="v4-text--label-md">Agregados, invariantes, casos de uso e API.</span>
+      </div>
+      <div class="label pin" data-in="11" data-screen="11 1000 392"><span data-icon="network"></span><span class="v4-text--label-md">HTTP</span></div>
+      <div class="label figure label--start label--top" data-in="11" data-screen="11 907 470">
+        <span class="v4-text--label-lg figure-number">4 eventos</span>
+        <span class="v4-text--data-sm">vehicle.entered</span>
+        <span class="v4-text--data-sm">spot.occupied</span>
+        <span class="v4-text--data-sm">spot.released</span>
+        <span class="v4-text--data-sm">vehicle.exited</span>
+      </div>
+      <div class="label pin" data-in="11" data-at="2500 340"><span data-icon="server"></span><span class="v4-text--label-md">Infraestrutura</span></div>
+      <div class="label pin" data-in="11" data-at="2500 575"><span data-icon="boxes"></span><span class="v4-text--label-md">Aplicação</span></div>
+      <div class="label pin pin--strong" data-in="11" data-at="2500 790"><span data-icon="shield"></span><span class="v4-text--label-md">Domínio</span></div>
+      <div class="label pin label--top" data-in="11" data-screen="11 1334 718"><span class="v4-text--label-md">DLQ</span><span class="v4-text--label-md muted">recusas, com o motivo</span></div>
+
+      <div class="label sheet" data-in="12" data-screen="12 1045 470">
+        <div class="er" id="er">
+          <svg class="er-lines" aria-hidden="true"></svg>
+          <div class="er-table er-table--key" data-er="lots" style="grid-column: 2; grid-row: 1;">
+            <span class="er-name v4-text--data-sm">parking_lots</span>
+            <div class="er-cols"><span class="v4-text--data-sm">id · nome · capacidade</span></div>
+          </div>
+          <div class="er-table" data-er="spots" style="grid-column: 1; grid-row: 2;">
+            <span class="er-name v4-text--data-sm">parking_spots</span>
+            <div class="er-cols"><span class="v4-text--data-sm">id · código · posição</span><span class="v4-text--data-sm">lot_id FK</span></div>
+          </div>
+          <div class="er-table" data-er="drivers" style="grid-column: 2; grid-row: 2;">
+            <span class="er-name v4-text--data-sm">drivers</span>
+            <div class="er-cols"><span class="v4-text--data-sm">id · nome · cnh · contato</span><span class="v4-text--data-sm">lot_id FK</span></div>
+          </div>
+          <div class="er-table" data-er="cameras" style="grid-column: 3; grid-row: 2;">
+            <span class="er-name v4-text--data-sm">cameras</span>
+            <div class="er-cols"><span class="v4-text--data-sm">id · endereço · online</span><span class="v4-text--data-sm">lot_id FK</span></div>
+          </div>
+          <div class="er-table" data-er="sessions" style="grid-column: 1; grid-row: 3;">
+            <span class="er-name v4-text--data-sm">parking_sessions</span>
+            <div class="er-cols"><span class="v4-text--data-sm">id · entry_at · exit_at · status</span><span class="v4-text--data-sm">vehicle_id FK null</span><span class="v4-text--data-sm">spot_id FK null · lot_id FK</span></div>
+          </div>
+          <div class="er-table" data-er="vehicles" style="grid-column: 2; grid-row: 3;">
+            <span class="er-name v4-text--data-sm">vehicles</span>
+            <div class="er-cols"><span class="v4-text--data-sm">id · placa unique</span><span class="v4-text--data-sm">driver_id FK null</span><span class="v4-text--data-sm">lot_id FK</span></div>
+          </div>
+          <div class="er-table er-table--weak" data-er="activity" style="grid-column: 3; grid-row: 3;">
+            <span class="er-name v4-text--data-sm">activity_events</span>
+            <div class="er-cols"><span class="v4-text--data-sm">id · tipo · payload json</span><span class="v4-text--data-sm">lot_id FK</span><span class="v4-text--data-sm">demais referências fracas</span></div>
+          </div>
+        </div>
+        <div class="decisions">
+          <div class="decision"><span data-icon="hourglass"></span><span class="v4-text--body-md">Sessão pendente: a entrada existe antes da placa.</span></div>
+          <div class="decision"><span data-icon="file-text"></span><span class="v4-text--body-md">Apagar um veículo não apaga a permanência.</span></div>
+        </div>
+      </div>
+
+      <div class="label sheet cycle-sheet" data-in="13" data-screen="13 800 482">
+        <div class="cycle">
+          <svg class="cycle-lines" viewBox="0 0 1060 484" aria-hidden="true">
+            <rect class="cycle-group" x="0" y="40" width="316" height="234" rx="12"/>
+            <rect class="cycle-group" x="332" y="40" width="208" height="234" rx="12"/>
+            <rect class="cycle-group" x="556" y="40" width="278" height="234" rx="12"/>
+            <polygon class="cycle-diamond" points="236,82 304,150 236,218 168,150"/>
+            <polygon class="cycle-diamond cycle-diamond--key" points="660,66 744,150 660,234 576,150"/>
+            <path class="cycle-edge" d="M152,150 H160"/>
+            <polygon class="cycle-head" points="168,150 160,145 160,155"/>
+            <path class="cycle-edge" d="M236,82 V22 H480 V112"/>
+            <polygon class="cycle-head" points="480,120 475,112 485,112"/>
+            <path class="cycle-edge" d="M520,150 H568"/>
+            <polygon class="cycle-head" points="576,150 568,145 568,155"/>
+            <path class="cycle-edge" d="M660,66 V22 H868 V87"/>
+            <polygon class="cycle-head" points="868,95 863,87 873,87"/>
+            <path class="cycle-edge" d="M896,150 H912"/>
+            <polygon class="cycle-head" points="920,150 912,145 912,155"/>
+            <path class="cycle-edge cycle-edge--back" d="M236,218 V234 H82 V204"/>
+            <polygon class="cycle-head cycle-head--back" points="82,196 77,204 87,204"/>
+            <path class="cycle-edge cycle-edge--back" d="M660,234 V296 H40 V204"/>
+            <polygon class="cycle-head cycle-head--back" points="40,196 35,204 45,204"/>
+          </svg>
+          <span class="box cycle-group-name v4-text--data-sm" data-box="12 46 150 20">vehicle: captura</span>
+          <span class="box cycle-group-name v4-text--data-sm" data-box="344 46 120 20">recognition</span>
+          <span class="box cycle-group-name v4-text--data-sm" data-box="668 246 164 20">vehicle: monitoria</span>
+          <span class="box cycle-node v4-text--label-md" data-box="12 104 140 92">Captura do quadro no Raspberry Pi</span>
+          <span class="box cycle-text v4-text--label-md" data-box="186 132 100 36">Há veículo?</span>
+          <span class="box cycle-node v4-text--label-md" data-box="346 120 174 60">O que há na vaga?</span>
+          <span class="box cycle-text cycle-text--inverse v4-text--label-md" data-box="605 124 110 52">Mudança confirmada?</span>
+          <span class="box cycle-node cycle-node--acl v4-text--label-md" data-box="840 95 56 110">ACL</span>
+          <span class="box cycle-node cycle-node--domain v4-text--label-md" data-box="920 80 140 140">Parking Domain</span>
+          <span class="box cycle-edge-name v4-text--label-sm" data-box="303 12 110 20">Há veículo</span>
+          <span class="box cycle-edge-name v4-text--label-sm" data-box="709 12 110 20">POST /events</span>
+          <span class="box cycle-edge-name v4-text--label-sm" data-box="104 224 112 20">Não há veículo</span>
+          <span class="box cycle-edge-name v4-text--label-sm" data-box="262 286 170 20">Estado permaneceu igual</span>
+          <span class="box marker v4-text--label-sm" data-box="0 90 32 32">1</span>
+          <span class="box marker v4-text--label-sm" data-box="190 82 32 32">2</span>
+          <span class="box marker v4-text--label-sm" data-box="332 104 32 32">3</span>
+          <span class="box marker v4-text--label-sm" data-box="604 72 32 32">4</span>
+          <span class="box marker v4-text--label-sm" data-box="824 80 32 32">5</span>
+          <span class="box marker v4-text--label-sm" data-box="926 74 32 32">6</span>
+          <ol class="box cycle-steps" data-box="0 316 1060 168">
+            <li><span class="marker v4-text--label-sm">1</span><span class="v4-text--body-sm">O Raspberry Pi captura um quadro em alta resolução, a cada poucos segundos.</span></li>
+            <li><span class="marker v4-text--label-sm">2</span><span class="v4-text--body-sm">O quadro vai por HTTP ao recognition: há veículo no quadro inteiro? Se não, o ciclo recomeça.</span></li>
+            <li><span class="marker v4-text--label-sm">3</span><span class="v4-text--body-sm">No recorte da vaga, o detector acha o veículo e o OCR lê a placa. Voltam placa e confiança.</span></li>
+            <li><span class="marker v4-text--label-sm">4</span><span class="v4-text--body-sm">N ciclos iguais para ocupar e N para liberar. Vale a placa mais votada. Sem mudança, nada sai.</span></li>
+            <li><span class="marker v4-text--label-sm">5</span><span class="v4-text--body-sm">POST /events com placa, vaga, confiança e carimbo de tempo. A ACL traduz.</span></li>
+            <li><span class="marker v4-text--label-sm">6</span><span class="v4-text--body-sm">O domínio decide contra o estado atual. O que ele recusa vai para a DLQ, com o motivo.</span></li>
+          </ol>
+        </div>
+        <figure class="cycle-photo">
+          <img src="assets/hardware-borda.png" alt="Raspberry Pi 4 e Camera Module 3 montados, vistos de frente e de trás">
+          <figcaption class="v4-text--caption">Raspberry Pi 4 e Camera Module 3, montados na borda.</figcaption>
+        </figure>
+      </div>
+
+      <div class="label label--end figure legend" data-in="14" data-screen="14 500 538">
+        <span class="legend-row"><span class="swatch swatch--seen"></span><span class="v4-text--label-md">35 leituras viram o carro</span></span>
+        <span class="legend-row"><span class="swatch"></span><span class="v4-text--label-md">27 não viram, com o carro ali (44%)</span></span>
+      </div>
+      <div class="label label--top figure plates" data-in="14" data-screen="14 880 660">
+        <div class="plate-row"><span class="plate-stack" data-plates="FVQ3G17" data-count="6"></span><span class="v4-text--label-md">FVQ3G17 · 6 leituras</span></div>
+        <div class="plate-row"><span class="plate-stack" data-plates="FVQ3617" data-count="5"></span><span class="v4-text--label-md">FVQ3617 · 5 leituras</span></div>
+        <span class="v4-text--body-sm muted">6 e G geram duas placas válidas. Só pela leitura, o domínio não tem como escolher.</span>
+      </div>
+
+      <div class="label label--bottom figure" data-in="15" data-at="1422 940">
+        <span class="v4-text--label-md">leituras negativas, com o carro ali</span>
+        <span class="v4-text--display-lg v4-text--numeric figure-number">27</span>
+      </div>
+      <div class="label label--start label--bottom figure" data-in="15" data-at="1760 985">
+        <span class="v4-badge v4-badge--border--success"><span class="v4-badge__icon-wrap" data-icon="status-success"></span>liberações indevidas</span>
+        <span class="v4-text--display-lg v4-text--numeric figure-number">0</span>
+      </div>
+      <div class="label label--start pin" data-in="15" data-at="700 560"><span data-icon="car"></span><span class="v4-text--label-md">A vaga segue ocupada</span></div>
+      <article class="label label--top card" data-in="15" data-screen="15 340 636">
+        <div class="card-head"><span class="marker v4-text--label-sm">1</span><h2 class="v4-text--heading-sm">Confirmação simétrica</h2></div>
+        <p class="v4-text--body-md">Ocupar e liberar exigem o mesmo número de leituras.</p>
+      </article>
+      <article class="label label--top card" data-in="15" data-screen="15 800 636">
+        <div class="card-head"><span class="marker v4-text--label-sm">2</span><h2 class="v4-text--heading-sm">Votação de placa</h2></div>
+        <p class="v4-text--body-md">Vale a placa mais votada na janela, não a última.</p>
+      </article>
+      <article class="label label--top card" data-in="15" data-screen="15 1260 636">
+        <div class="card-head"><span class="marker v4-text--label-sm">3</span><h2 class="v4-text--heading-sm">Ausência como ausência</h2></div>
+        <p class="v4-text--body-md">Placa ilegível vira ausência, não um texto vazio.</p>
+      </article>
+
+      <div class="label pin pin--stacked" data-in="16" data-at="2500 345"><span data-icon="server"></span><span class="pin-lines"><span class="v4-text--label-md">Infraestrutura</span><span class="v4-text--label-sm">75 arquivos</span></span></div>
+      <div class="label pin pin--stacked" data-in="16" data-at="2500 580"><span data-icon="boxes"></span><span class="pin-lines"><span class="v4-text--label-md">Aplicação</span><span class="v4-text--label-sm">91 arquivos</span></span></div>
+      <div class="label pin pin--strong pin--stacked" data-in="16" data-at="2500 1000"><span data-icon="shield"></span><span class="pin-lines"><span class="v4-text--label-md">Domínio</span><span class="v4-text--label-sm">80 arquivos</span></span></div>
+      <div class="label label--end pin pin--stacked" data-in="16" data-at="1680 900"><span data-icon="lock"></span><span class="pin-lines"><span class="v4-text--label-md">O domínio não importa de outra camada</span><span class="v4-text--label-sm">se importar, o build quebra</span></span></div>
+      <article class="label label--top card" style="--card-width: 20rem;" data-in="16" data-screen="16 270 215">
+        <div class="card-head"><span data-icon="shield"></span><h2 class="v4-text--heading-sm">Governança</h2><span class="v4-badge v4-badge--border--success">Sustentou</span></div>
+        <p class="v4-text--body-md">Não existe outro caminho.</p>
+        <ul class="tenets">
+          <li><span class="v4-text--label-md">Entre camadas</span><span class="v4-text--body-sm">O lint barra o import e o build quebra.</span></li>
+          <li><span class="v4-text--label-md">Regra de negócio</span><span class="v4-text--body-sm">A invariante mora na raiz do agregado.</span></li>
+          <li><span class="v4-text--label-md">Entrada inválida</span><span class="v4-text--body-sm">Recusada, vai para a DLQ com o motivo.</span></li>
+        </ul>
+      </article>
+      <article class="label label--top card card--plain" style="--card-width: 20rem;" data-in="16" data-screen="16 270 690">
+        <span class="v4-text--caption muted">Ressalva: a regra confere camadas, não bibliotecas. Cinco arquivos do domínio importavam uma biblioteca de validação. Era código morto.</span>
+      </article>
+      <article class="label label--top card" style="--card-width: 20rem;" data-in="16" data-screen="16 1330 215">
+        <div class="card-head"><span data-icon="refresh"></span><h2 class="v4-text--heading-sm">Manutenibilidade</h2><span class="v4-badge v4-badge--border--success">Sustentou</span></div>
+        <ul class="tenets">
+          <li><span class="v4-text--label-md">Trocas sem tocar regra</span><span class="v4-text--body-sm">Portas de banco e fila, contêineres, HTTP e endereço do recognition.</span></li>
+          <li><span class="v4-text--label-md">Dois meses parado</span><span class="v4-text--body-sm">O domínio voltou sem nenhuma alteração.</span></li>
+          <li><span class="v4-text--label-md">Testes</span><span class="v4-text--body-sm">152 no serviço de domínio, em memória.</span></li>
+        </ul>
+      </article>
+      <article class="label label--top card" style="--card-width: 20rem;" data-in="16" data-screen="16 1330 524">
+        <div class="card-head"><span data-icon="network"></span><h2 class="v4-text--heading-sm">Escalabilidade</h2><span class="v4-badge v4-badge--border--warning">Indicou</span></div>
+        <p class="v4-text--body-md">As fronteiras que deixaram trocar peças são as que isolam o que cresce: vaga e câmera entram na borda e na configuração, sem tocar o domínio.</p>
+        <span class="v4-text--caption muted">Sem ensaio de carga e com uma vaga só. Por isso é indicativo.</span>
+      </article>
+
+      <article class="label label--bottom card card--narrow" data-in="17" data-screen="17 1250 300">
+        <div class="card-head"><h2 class="v4-text--heading-sm">Parking Management</h2><span class="v4-badge v4-badge--border--success"><span class="v4-badge__icon-wrap" data-icon="git-branch"></span>Separou</span></div>
+        <p class="v4-text--body-md">Virou o serviço parking. Regras, estado e repositórios num só lugar.</p>
+      </article>
+      <article class="label label--end card card--narrow" data-in="17" data-screen="17 330 290">
+        <div class="card-head"><h2 class="v4-text--heading-sm">Recognition</h2><span class="v4-badge v4-badge--border--success"><span class="v4-badge__icon-wrap" data-icon="git-branch"></span>Separou</span></div>
+        <p class="v4-text--body-md">Virou dois componentes, borda e inferência. Isola hardware e bibliotecas nativas.</p>
+      </article>
+      <article class="label label--start card card--narrow" data-in="17" data-screen="17 1215 526">
+        <div class="card-head"><h2 class="v4-text--heading-sm">Activity</h2><span class="v4-badge v4-badge--filled--neutral"><span class="v4-badge__icon-wrap" data-icon="package"></span>Não separou</span></div>
+        <p class="v4-text--body-md">Ficou dentro do parking. Sem regra própria nem deploy independente.</p>
+      </article>
+      <article class="label label--start card card--narrow" data-in="17" data-screen="17 875 706">
+        <div class="card-head"><h2 class="v4-text--heading-sm">Identity &amp; Access</h2><span class="v4-badge v4-badge--filled--neutral"><span class="v4-badge__icon-wrap" data-icon="package"></span>Não separou</span></div>
+        <p class="v4-text--body-md">Não foi materializado. Genérico, não responde às perguntas.</p>
+      </article>
+
+      <div class="label label--bottom pin pin--strong" data-in="2 18" data-at="1200 465"><span data-icon="cpu"></span><span class="v4-text--label-md">O modelo</span></div>
+      <div class="label label--start pin" data-in="2" data-screen="2 1300 300"><span data-icon="boxes"></span><span class="v4-text--label-md">O sistema que usa o modelo</span></div>
+      <div class="label label--bottom pin" data-in="18" data-screen="18 1140 185"><span data-icon="boxes"></span><span class="v4-text--label-md">O sistema que usa o modelo</span></div>
+    </div>
+  </div>
+
+  <section class="scene-panel scene-panel--bottom scene-panel--cover" data-scene="1">
+    <span class="v4-badge v4-badge--filled--neutral"><span class="v4-badge__icon-wrap" data-icon="graduation-cap"></span>PUC-Campinas · Engenharia de Computação · 2026</span>
+    <h1 class="v4-text--display-lg">De Bounded Contexts a microsserviços</h1>
+    <p class="v4-text--body-lg">Uma arquitetura orientada a eventos para controle de ocupação de vagas assistido por edge computing</p>
+    <div class="v4-separator"><div class="v4-separator__line v4-separator__line--solid"></div></div>
+    <div class="panel-author">
+      <span class="v4-text--heading-sm">Luigi Bertoli Menezes</span>
+      <span class="v4-text--body-md">Orientador: Prof. Antonio Paulo Salgado Forster</span>
+    </div>
+  </section>
+
+  <section class="scene-panel scene-panel--bottom" data-scene="2" style="inline-size: 60rem;">
+    <span class="v4-badge v4-badge--filled--neutral"><span class="v4-badge__icon-wrap" data-icon="help"></span>A pergunta</span>
+    <h1 class="v4-text--heading-xl">Qual é a função de um engenheiro de computação?</h1>
+    <p class="v4-text--body-lg" style="max-inline-size: none;">O Prof. Denis Martins me deu um norte: o engenheiro de computação não treina o modelo, projeta o sistema que o usa. Este TCC é a minha resposta, em forma de sistema.</p>
+  </section>
+
+  <section class="scene-panel scene-panel--left" data-scene="3">
+    <span class="v4-badge v4-badge--filled--neutral"><span class="v4-badge__icon-wrap" data-icon="trending-down"></span>A origem do problema</span>
+    <h1 class="v4-text--heading-xl">Dentro do dataset, o LPR acerta 91%. Fora dele, 63%.</h1>
+    <p class="v4-text--body-lg">O problema apareceu antes da primeira linha de código. Foi pensando nisso que me deparei com o artigo do estacionamento da Unicamp, e ali encontrei o artefato perfeito.</p>
+    <ul class="references">
+      <li><span class="v4-text--body-sm">O modelo é uma parte pequena do sistema.</span><span class="v4-text--caption">Sculley et al., 2015</span></li>
+      <li><span class="v4-text--body-sm">Ele resiste à modularização: melhorar uma parte pode piorar o todo.</span><span class="v4-text--caption">Amershi et al., 2019</span></li>
+      <li><span class="v4-text--body-sm">A acurácia não viaja de um conjunto de imagens para outro.</span><span class="v4-text--caption">Laroca et al., 2022</span></li>
+      <li><span class="v4-text--body-sm">O software decide no discreto; o mundo físico oscila.</span><span class="v4-text--caption">Lee, 2008; Cassandras e Lafortune, 2021</span></li>
+    </ul>
+  </section>
+
+  <section class="scene-panel scene-panel--top" data-scene="4">
+    <span class="v4-badge v4-badge--filled--neutral"><span class="v4-badge__icon-wrap" data-icon="bug"></span>O problema</span>
+    <h1 class="v4-text--heading-xl">Em operação, a hipótese se confirmou. Quatro defeitos, nenhum de acurácia.</h1>
+    <p class="v4-text--body-lg">Nenhum deles se resolveria com um modelo melhor.</p>
+  </section>
+
+  <section class="scene-panel scene-panel--top" data-scene="5">
+    <span class="v4-badge v4-badge--filled--neutral"><span class="v4-badge__icon-wrap" data-icon="route"></span>O caminho</span>
+    <h1 class="v4-text--heading-xl">O DDD diz o que proteger. A Clean Architecture diz como.</h1>
+    <p class="v4-text--body-lg" style="max-inline-size: none;">Juntos, isolam a IA atrás de uma fronteira e deixam no centro o que precisa valer com qualquer modelo.</p>
+  </section>
+
+  <section class="scene-panel scene-panel--left scene-panel--narrow" data-scene="6">
+    <span class="v4-badge v4-badge--filled--neutral"><span class="v4-badge__icon-wrap" data-icon="search"></span>A hipótese</span>
+    <h1 class="v4-text--heading-xl">O recognition é um detalhe de infraestrutura do sistema.</h1>
+    <p class="v4-text--body-lg">Assumi isso antes de codar: o objeto de estudo é o sistema que consome o modelo.</p>
+  </section>
+
+  <section class="scene-panel scene-panel--top" data-scene="7">
+    <span class="v4-badge v4-badge--filled--neutral"><span class="v4-badge__icon-wrap" data-icon="help"></span>Perguntas de pesquisa</span>
+    <h1 class="v4-text--heading-xl">Três perguntas nasceram daí</h1>
+  </section>
+
+  <section class="scene-panel scene-panel--left" data-scene="8" style="inline-size: 24rem;">
+    <span class="v4-badge v4-badge--filled--neutral"><span class="v4-badge__icon-wrap" data-icon="iteration-cw"></span>Método</span>
+    <h1 class="v4-text--heading-xl">Design Science Research</h1>
+    <p class="v4-text--body-lg">Construir, operar em campo e deixar o artefato produzir a própria evidência. Os instrumentos de medição já eram mecanismos de confiabilidade.</p>
+    <ol class="instruments">
+      <li><span class="marker v4-text--label-sm">1</span><span class="v4-text--body-sm">Trilha de domain events</span></li>
+      <li><span class="marker v4-text--label-sm">2</span><span class="v4-text--body-sm">Fila de mensagens recusadas (DLQ), com o motivo</span></li>
+      <li><span class="marker v4-text--label-sm">3</span><span class="v4-text--body-sm">Registros estruturados de reconhecimento</span></li>
+      <li><span class="marker v4-text--label-sm">4</span><span class="v4-text--body-sm">Análise de quadros do vídeo</span></li>
+      <li><span class="marker v4-text--label-sm">5</span><span class="v4-text--body-sm">Testes e verificação da regra de dependência</span></li>
+    </ol>
+  </section>
+
+  <section class="scene-panel scene-panel--bottom" data-scene="9">
+    <span class="v4-badge v4-badge--filled--neutral"><span class="v4-badge__icon-wrap" data-icon="boxes"></span>Análise de domínio</span>
+    <h1 class="v4-text--heading-xl">Primeiro o domínio, depois a arquitetura</h1>
+    <p class="v4-text--body-lg">Quatro contextos. As fronteiras dos serviços vêm deles.</p>
+  </section>
+
+  <section class="scene-panel scene-panel--left scene-panel--narrow" data-scene="10">
+    <span class="v4-badge v4-badge--filled--neutral"><span class="v4-badge__icon-wrap" data-icon="lock"></span>Modelagem do domínio</span>
+    <h1 class="v4-text--heading-xl">Onde a dúvida termina</h1>
+    <p class="v4-text--body-lg">A invariante mora na raiz do agregado. Nenhum caminho a contorna.</p>
+  </section>
+
+  <section class="scene-panel scene-panel--left" data-scene="11" style="inline-size: 27rem;">
+    <span class="v4-badge v4-badge--filled--neutral"><span class="v4-badge__icon-wrap" data-icon="network"></span>Arquitetura da solução</span>
+    <h1 class="v4-text--heading-xl">A IA fica na infraestrutura.<br>O estado fica no domínio.</h1>
+    <p class="v4-text--body-lg">Tratar a IA como detalhe de infraestrutura da Clean Architecture foi a decisão central.</p>
+    <p class="v4-text--body-lg panel-stance">Para mim, isso engloba o que as pesquisas vêm dizendo: o modelo em si não resolve o problema.</p>
+    <span class="v4-text--caption muted">Sculley et al., 2015 · Amershi et al., 2019 · Paleyes, Urma e Lawrence, 2022</span>
+  </section>
+
+  <section class="scene-panel scene-panel--left scene-panel--narrow" data-scene="12">
+    <span class="v4-badge v4-badge--filled--neutral"><span class="v4-badge__icon-wrap" data-icon="database"></span>Modelagem de dados</span>
+    <h1 class="v4-text--heading-xl">Do domínio para o dado</h1>
+    <p class="v4-text--body-lg">Sete tabelas. A incerteza vira estado explícito: a sessão pendente.</p>
+  </section>
+
+  <section class="scene-panel scene-panel--top" data-scene="13">
+    <span class="v4-badge v4-badge--filled--neutral"><span class="v4-badge__icon-wrap" data-icon="camera"></span>Sistema externo</span>
+    <h1 class="v4-text--heading-xl">Nenhuma transição nasce de um único quadro</h1>
+  </section>
+
+  <section class="scene-panel scene-panel--top" data-scene="14">
+    <span class="v4-badge v4-badge--filled--neutral"><span class="v4-badge__icon-wrap" data-icon="eye-off"></span>Resultados</span>
+    <h1 class="v4-text--heading-xl">O modelo continuou errando</h1>
+    <p class="v4-text--body-lg" style="max-inline-size: none;">Em 27 das 62 leituras ele não viu o carro. Não é exceção. É a condição normal de operação.</p>
+    <div class="conditions">
+      <span class="v4-text--label-md muted conditions-title">Em que condição</span>
+      <span class="v4-badge v4-badge--filled--neutral">Janela de 5 minutos</span>
+      <span class="v4-badge v4-badge--filled--neutral">Carro parado</span>
+      <span class="v4-badge v4-badge--filled--neutral">Foco travado</span>
+      <span class="v4-badge v4-badge--filled--neutral">Uma vaga, um veículo</span>
+      <span class="v4-badge v4-badge--filled--neutral">Uma geometria de câmera</span>
+      <span class="v4-badge v4-badge--filled--neutral">Ambiente residencial coberto</span>
+      <span class="v4-badge v4-badge--filled--neutral">Iluminação restrita</span>
+    </div>
+  </section>
+
+  <section class="scene-panel scene-panel--top" data-scene="15">
+    <span class="v4-badge v4-badge--filled--neutral"><span class="v4-badge__icon-wrap" data-icon="shield"></span>PP1 · Isolamento do domínio</span>
+    <h1 class="v4-text--heading-xl">O modelo não viu o carro 27 vezes. A vaga não foi liberada.</h1>
+    <p class="v4-text--body-lg">Três decisões de engenharia contribuíram para essa assimetria.</p>
+  </section>
+
+  <section class="scene-panel scene-panel--top" data-scene="16">
+    <span class="v4-badge v4-badge--filled--neutral"><span class="v4-badge__icon-wrap" data-icon="layers"></span>PP2 · Atributos de engenharia</span>
+    <h1 class="v4-text--heading-xl">Sustentou manutenibilidade e governança. Indicou escalabilidade.</h1>
+  </section>
+
+  <section class="scene-panel scene-panel--bottom" data-scene="17" style="inline-size: 40rem;">
+    <span class="v4-badge v4-badge--filled--neutral"><span class="v4-badge__icon-wrap" data-icon="git-branch"></span>PP3 · Contextos e serviços</span>
+    <h1 class="v4-text--heading-xl">Nenhum contexto vira serviço por decreto: dois separaram, dois não.</h1>
+    <p class="v4-text--body-lg">Separar tem preço. Só se paga quando a autonomia ganha da complexidade.</p>
+  </section>
+
+  <section class="scene-panel scene-panel--left" data-scene="18" style="inline-size: 32rem;">
+    <span class="v4-badge v4-badge--filled--neutral"><span class="v4-badge__icon-wrap" data-icon="flag"></span>Considerações finais</span>
+    <h1 class="v4-text--heading-xl">Nenhum defeito foi resolvido melhorando o modelo.</h1>
+    <p class="v4-text--body-md">Todos foram resolvidos decidindo quando confiar numa amostra, como representar uma ausência, onde traduzir na fronteira e como escrever uma invariante que sobrevive a uma entrada imperfeita.</p>
+    <p class="v4-text--body-md panel-stance">É por isso que, para mim, a IA não substitui o engenheiro de computação. Alguém precisa projetar o sistema em volta dela.</p>
+    <div class="closing-grid">
+      <div><span class="v4-text--label-md">Limitações</span><span class="v4-text--body-sm">Uma vaga, um veículo, uma geometria de câmera, ambiente residencial coberto. Números indicativos, não generalizáveis.</span></div>
+      <div><span class="v4-text--label-md">Trabalhos futuros</span><span class="v4-text--body-sm">Separar detecção e leitura, verificar dependências externas e medir escalabilidade sob carga.</span></div>
+    </div>
+    <span class="v4-text--caption closing-author">Luigi Bertoli Menezes · Orientador: Prof. Antonio Paulo Salgado Forster · <span class="nowrap">PUC-Campinas, 2026</span></span>
+  </section>
+
+  <div class="deck-progress v4-progress-root" aria-hidden="true">
+    <div class="v4-progress-header">
+      <span class="v4-progress-label">Cena</span>
+      <span class="v4-progress-value" id="progressValue">1/18</span>
+    </div>
+    <div class="v4-progress-track"><div class="v4-progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <div class="edit-hotzone" id="editHotzone"></div>
+  <button class="edit-toggle v4-button v4-button--variant-secondary v4-button--sm" id="editToggle" type="button"><span class="v4-button__icon-wrap" data-icon="edit"></span><span>Editar</span></button>
+</main>
+</div>
+<script src="deck.js"></script>
+</body>
+</html>
