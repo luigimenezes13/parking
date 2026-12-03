@@ -1,167 +1,238 @@
-# TCC — Monitoramento de Estacionamento com LPR
+<div align="center">
 
-Sistema automatizado de monitoramento de vagas de estacionamento baseado em
-**visão computacional (LPR — License Plate Recognition / Reconhecimento
-Automático de Placas)**, desenvolvido como Trabalho de Conclusão de Curso.
+# Parking
 
-Uma câmera observa o estacionamento; o sistema detecta a presença de veículos,
-reconhece a placa, controla a ocupação das vagas em tempo real e expõe tudo num
-dashboard web e numa API.
+**O sensor erra. O estado do estacionamento, não.**
 
----
+Monitoramento de vagas com reconhecimento de placas, Domain-Driven Design e eventos,<br>
+construído e avaliado em operação real.
 
-## Objetivo
+[![TCC em PDF](https://img.shields.io/badge/TCC-ler_o_PDF-0b4ea2)](docs/tcc-luigi-bertoli-menezes.pdf)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-5fa04e?logo=nodedotjs&logoColor=white)
+![Fastify](https://img.shields.io/badge/Fastify-000000?logo=fastify&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169e1?logo=postgresql&logoColor=white)
+![RabbitMQ](https://img.shields.io/badge/RabbitMQ-ff6600?logo=rabbitmq&logoColor=white)
 
-Demonstrar, de ponta a ponta, um sistema de baixo custo capaz de:
+[O problema](#o-problema) · [Resultados](#resultados) · [Como funciona](#como-funciona) · [Rode em 5 minutos](#rode-em-5-minutos) · [English](#english)
 
-1. **Capturar** imagens do estacionamento continuamente a partir de um
-   Raspberry Pi com câmera.
-2. **Detectar** a presença de veículos (YOLOv8) e **reconhecer a placa** (OCR)
-   sem hardware dedicado de LPR.
-3. **Gerir o estado do estacionamento** — entrada/saída de veículos, ocupação e
-   liberação de vagas, sessões de permanência — aplicando regras de negócio com
-   **Domain-Driven Design** e **Clean Architecture**.
-4. **Visualizar** a operação em tempo real (ocupação, stream ao vivo da câmera,
-   histórico de atividade) num **dashboard web**.
-5. **Escalar** e continuar **mantenível**
+<img src="docs/images/dashboard.png" alt="Painel web em três telas: resumo da operação, mapa de vagas e detalhe de uma vaga ocupada" width="860">
 
-O objetivo acadêmico é mostrar a viabilidade técnica do LPR com hardware
-acessível (Raspberry Pi + câmera + um computador comum rodando os modelos) e uma
-arquitetura de software desacoplada, testável e evolutiva.
+<sub>Painel web que consome esta API. Dados fictícios.</sub>
 
----
+</div>
 
-## Escopo
+## O problema
 
-**Incluído:**
+Uma câmera observa a vaga e um modelo de visão computacional diz se há um carro ali e qual é a placa. Só que o modelo erra, oscila e às vezes não responde. Mesmo assim, o sistema precisa saber **quem está estacionado, onde e desde quando**.
 
-- Captura de imagem e orquestração do ciclo no edge (Raspberry Pi).
-- Detecção de veículo + OCR de placa como serviço HTTP.
-- Backend de domínio (estacionamento, vagas, sessões, câmeras, atividade) com
-  API REST + eventos assíncronos (RabbitMQ) e persistência (PostgreSQL).
-- Dashboard web (mobile-first) consumindo a API.
-- Stream de vídeo ao vivo da câmera (RTSP → HLS) para visualização.
-- Heartbeat/health das câmeras (online/offline).
+A saída mais comum é buscar um modelo melhor. Este projeto investiga outra: **tratar o modelo como um sensor imperfeito e deixar o domínio proteger o estado do negócio.**
 
-**Fora do escopo (por ora):**
+Este repositório é o serviço central do meu Trabalho de Conclusão de Curso em Engenharia de Computação na PUC-Campinas (2026), conduzido com Design Science Research.
 
-- Cancela/cobrança/integração com meios de pagamento.
-- Multi-tenant / múltiplos estacionamentos em produção.
-- Treinamento de modelo próprio de OCR (usa YOLOv8 + PaddleOCR pré-treinados).
-- Alta disponibilidade / deploy gerenciado em nuvem (planejado, não implantado).
+## Resultados
 
----
+Em uma janela de cinco minutos, com o carro parado na vaga:
 
-## Arquitetura
+| Leituras do sensor | Não viram o carro presente | Vagas liberadas por engano |
+|:---:|:---:|:---:|
+| **62** | **27 (44%)** | **0** |
+
+Os defeitos que impediram o sistema de funcionar não foram resolvidos com um modelo mais preciso, e sim com decisões de engenharia de software:
+
+| O que aconteceu em operação | O que resolveu |
+|---|---|
+| A vaga alternava entre livre e ocupada com o carro parado | Mudar de estado só depois de várias leituras seguidas, para ocupar e para liberar |
+| A mesma placa era lida de dois jeitos (`6` e `G`) e virava dois veículos | Votação entre as leituras, em vez de confiar na última |
+| Uma vaga ficou bloqueada por 13 horas | Reformular a invariante: a sessão só segura a vaga até liberá-la |
+| Uma placa ilegível chegava como texto vazio e era recusada | Representar ausência como ausência: a sessão abre sem veículo e é completada depois |
+
+> **Limites:** é um estudo de caso único, com uma vaga e um veículo. Os números são indicativos, não conclusivos. As ameaças à validade estão na seção 3.8 do [TCC](docs/tcc-luigi-bertoli-menezes.pdf).
+
+## Como funciona
 
 ```mermaid
 flowchart LR
-    user(["Usuário"]):::done
-
-    subgraph pi["Raspberry Pi · edge"]
-        direction TB
-        vs["vehicle-service<br/>picamera2 · ciclo de captura"]:::done
-        mtx["MediaMTX<br/>RTSP → HLS"]:::done
+    subgraph edge["Borda · Raspberry Pi"]
+        camera["Captura<br/>confirma e vota"]
     end
 
-    subgraph server["Servidor · LAN"]
-        direction TB
-        rec["recognition-service<br/>Docker · YOLOv8 + PaddleOCR"]:::done
-        api["parking · backend<br/>Node/Fastify · API REST"]:::done
-        mq(["RabbitMQ"]):::done
-        db[("PostgreSQL")]:::done
-        fe["parking-manager-frontend<br/>React · Vite"]:::done
+    recognition["Reconhecimento<br/>YOLOv8 + PaddleOCR"]
+
+    subgraph parking["Parking · este repositório"]
+        direction LR
+        api["API REST"]
+        broker(["RabbitMQ"])
+        domain["Domínio<br/>aceita ou recusa"]
+        rejected(["Fila de recusados"])
+        database[("PostgreSQL")]
     end
 
-    vs -->|"frames · HTTP"| rec
-    vs -->|"eventos · POST /events"| api
-    vs -->|"heartbeat"| api
-    vs -.->|"publish RTSP"| mtx
-    api <-->|"eventos"| mq
-    api --> db
-    fe -->|"REST + SSE"| api
-    fe -.->|"HLS · vídeo ao vivo"| mtx
-    user --> fe
+    dashboard["Painel web<br/>React"]
 
-    classDef done fill:#bbf7d0,stroke:#22c55e,color:#064e3b
+    camera <-->|"tem carro? qual placa?"| recognition
+    camera -->|"POST /events"| api
+    api --> broker --> domain
+    domain -->|"aceito"| database
+    domain -.->|"viola uma regra"| rejected
+    dashboard -->|"REST + SSE"| api
+
+    classDef core fill:#dbeafe,stroke:#0b4ea2,color:#0b2a5b
+    classDef reject fill:#fee2e2,stroke:#b91c1c,color:#7f1d1d
+    class api,broker,domain,database core
+    class rejected reject
 ```
 
-> Legenda: **verde** = implementado e validado. Linha tracejada = stream de vídeo (RTSP/HLS).
+1. **A borda filtra.** O Raspberry Pi só publica um evento quando uma mudança de estado é confirmada.
+2. **O domínio decide.** Cada evento passa pelas regras do agregado `ParkingSession`. Evento repetido ou impossível não corrompe o estado.
+3. **A recusa vira dado.** O evento que viola uma regra vai para uma fila própria, e o motivo fica no log. Foi assim que o bloqueio de 13 horas apareceu.
 
----
+<details>
+<summary><b>As regras que o domínio protege</b></summary>
 
-## Componentes
+<br>
 
-| Serviço | Stack | Responsabilidade |
-|---|---|---|
-| **Vehicle Service** | Python, FastAPI, picamera2 | Captura imagem no Pi, consulta o reconhecimento, publica eventos e o stream |
-| **Recognition Service** | Python, FastAPI, YOLOv8, PaddleOCR | Detecta veículo e lê a placa (OCR); roda em Docker |
-| **Parking (backend)** | Node 20, Fastify, Kysely/Prisma, InversifyJS, PostgreSQL, RabbitMQ | Domínio do estacionamento, API REST, eventos e persistência |
-| **Parking Manager (frontend)** | React 19, Vite, TypeScript, React Query, Tailwind | Dashboard web que consome a API |
+| | Regra |
+|---|---|
+| RN1 | Um veículo não pode ter mais de uma sessão ativa |
+| RN2 | Uma vaga não pode estar em mais de uma sessão ativa |
+| RN3 | O horário de saída só existe quando a sessão está encerrada |
+| RN4 | Uma sessão ativa não pode ser transferida de vaga |
+| RN5 | Uma sessão encerrada não pode ser encerrada de novo |
+| RN6 | Veículo e vaga de uma sessão são atribuídos uma única vez |
+| RN7 | Só se libera uma vaga que a sessão tenha |
 
-Cada subprojeto tem seu próprio README com instruções específicas.
+As transições passam por [`parking-session.ts`](src/domain/parking/aggregates/parking-session/parking-session.ts):
 
----
+```ts
+assignSpot(assignment: { spot: ParkingSpot; occupiedAt: Date }): void {
+  this.ensureActive();
 
-## Fluxo end-to-end
+  if (this.isHoldingSpot()) {
+    throw new SessionAlreadyHasSpotError(this.identifier.value());
+  }
 
+  assignment.spot.occupyBySession();
+  this.properties.spot = assignment.spot;
+  this.properties.spotReleasedAt = null;
+
+  this.addDomainEvent(spotOccupiedMapper.toEvent(this, { occupiedAt: assignment.occupiedAt }));
+}
 ```
-Pi captura frame (a cada N segundos)
-  → POST recognition /recognition/frame-presence   (tem veículo? — YOLO)
-      → se sim: POST /recognition/spot             (lê a placa — OCR)
-  → vehicle publica eventos no parking:
-      POST /events  { vehicle.entered | spot.occupied | spot.released | vehicle.exited }
-        → parking publica no RabbitMQ + handlers de domínio
-        → persiste: parking_sessions, vehicles, parking_spots, activity_events
-  → heartbeat periódico: POST /cameras/{id}/heartbeat  (status online/offline)
 
-frontend consome a API:
-  GET /parking-lots/:id/map            (ocupação + vagas)
-  GET /parking-lots/:id/activity-*     (resumo do dia, feed em tempo real via SSE)
-  GET /parking-lots/:id/cameras        (status) + stream HLS ao vivo
-```
+</details>
 
----
+<details>
+<summary><b>O hardware da borda</b></summary>
 
-## Como executar
+<br>
 
-Passo a passo resumido (subir banco/fila, recognition em Docker, backend e
-frontend):
+<img src="docs/images/edge-hardware.jpg" alt="Raspberry Pi com módulo de câmera em um suporte impresso em 3D, frente e verso" width="620">
+
+Raspberry Pi 4 com Camera Module 3, em um suporte impresso em 3D. O reconhecimento roda em um computador comum na mesma rede.
+
+</details>
+
+## Rode em 5 minutos
+
+Você não precisa de câmera nem de Raspberry Pi: o sensor pode ser simulado com `curl`. Precisa de Docker, Node.js 22 e pnpm.
 
 ```bash
-# 1. Banco + fila (em parking/)
-cd parking && docker compose up -d
-
-# 2. Recognition (Docker linux/amd64)
-cd ../recognition-service
-docker build --platform linux/amd64 -t recognition-service:local .
-docker run -d --name recognition --platform linux/amd64 -p 9000:9000 \
-  -v paddleocr-models:/root/.paddleocr recognition-service:local
-
-# 3. Backend
-cd ../parking && pnpm install && pnpm generate && pnpm migrate && pnpm dev   # :3000
-
-# 4. Frontend
-cd ../parking-manager-frontend && cp .env.example .env && pnpm install && pnpm dev  # :5173
-
-# 5. Vehicle service: roda no Raspberry Pi (edge)
+git clone https://github.com/luigimenezes13/parking.git && cd parking
+cp .env.example .env
+docker compose up -d --wait
+pnpm install && pnpm generate
+pnpm migrate:prod && pnpm seed
+pnpm dev
 ```
 
-> O `recognition-service` **deve rodar em Docker (linux/amd64)** — o
-> `paddlepaddle` trava em inferência nativa no macOS Apple Silicon.
+A API sobe em `localhost:3000`, com a documentação interativa em [localhost:3000/docs](http://localhost:3000/docs).
+
+### Seja o sensor
+
+Em outro terminal, estacione um carro na vaga `A`:
+
+```bash
+send() {
+  curl -s -X POST localhost:3000/events -H 'content-type: application/json' -d "$1"
+  echo
+}
+now() { date -u +%Y-%m-%dT%H:%M:%SZ; }
+
+send '{"event":"vehicle.entered","plate":"ABC1D23","timestamp":"'$(now)'"}'
+sleep 1
+send '{"event":"spot.occupied","plate":"ABC1D23","spot_id":"A","confidence":0.91,"timestamp":"'$(now)'"}'
+```
+
+Agora erre como o sensor erra e envie a mesma ocupação de novo:
+
+```bash
+send '{"event":"spot.occupied","plate":"ABC1D23","spot_id":"A","confidence":0.91,"timestamp":"'$(now)'"}'
+```
+
+A API aceita a mensagem, mas o domínio a recusa. O motivo aparece no log do servidor:
+
+```
+"reason":"Parking session f2182bec-… already has a spot assigned."
+```
+
+E o mapa continua certo, com uma vaga ocupada e uma única sessão:
+
+```bash
+curl -s localhost:3000/parking-lots/11111111-1111-4111-8111-111111111111/map
+```
+
+A mensagem recusada fica na fila `recognition.events.q.spot.occupied.dlq`, visível em [localhost:15682](http://localhost:15682) (`guest` / `guest`).
+
+## Por dentro do código
+
+```
+src/
+├── domain/   agregados, value objects, eventos e regras de negócio
+├── app/      casos de uso e tradução dos eventos do sensor
+└── infra/    HTTP, PostgreSQL, RabbitMQ e injeção de dependência
+```
+
+O domínio não importa nada de `app` nem de `infra`. Por isso, as regras são testadas em memória, sem banco, fila ou câmera:
+
+```bash
+pnpm test               # domínio e aplicação, em memória
+pnpm test:integration   # repositórios, com o PostgreSQL do Docker
+```
+
+### O sistema completo
+
+| Serviço | Papel | Tecnologias |
+|---|---|---|
+| **Parking** (este repositório) | Regras, estado, eventos e API | TypeScript, Fastify, Kysely, Prisma, InversifyJS |
+| Vehicle Service | Captura na borda, confirmação e votação | Python, FastAPI, picamera2 |
+| Recognition Service | Detecção do veículo e leitura da placa | Python, FastAPI, YOLOv8, PaddleOCR |
+| Parking Manager | Painel web | React, Vite, React Query, Tailwind |
+
+Os outros três serviços ficam em repositórios separados, ainda não públicos.
+
+## O trabalho acadêmico
+
+> **De Bounded Contexts a microsserviços: uma arquitetura orientada a eventos para controle de ocupação de vagas assistido por edge computing**
+>
+> Luigi Bertoli Menezes · Orientador: Prof. Antonio Paulo Salgado Forster · PUC-Campinas, 2026
+>
+> **[Ler o texto completo (PDF)](docs/tcc-luigi-bertoli-menezes.pdf)**
+
+## English
+
+**The sensor gets it wrong. The parking state does not.**
+
+Parking is the core service of my undergraduate thesis in Computer Engineering at PUC-Campinas, Brazil. It tracks parking occupancy from license plate recognition, treating the computer vision model as an imperfect, replaceable sensor. Domain-Driven Design and Clean Architecture keep the business state consistent.
+
+In a five-minute window with a parked car, 27 of 62 readings (44%) missed the vehicle, yet no space was wrongly released. This is a single case study, with one space and one vehicle, so the results are indicative rather than conclusive.
+
+To try it without any hardware, follow the commands in [Rode em 5 minutos](#rode-em-5-minutos). The [full text](docs/tcc-luigi-bertoli-menezes.pdf) is in Portuguese, with an abstract in English.
 
 ---
 
-## Hardware
+<div align="center">
 
-- **Raspberry Pi 4/CM4** (Raspberry Pi OS Bookworm 64-bit) — roda o `vehicle-service`.
-- **Raspberry Pi Camera Module 3 Wide** (sensor IMX708, captura 4608×2592).
-- **Servidor** (Mac/PC) — roda recognition (Docker), backend, banco/fila e frontend na mesma LAN.
+Feito por **Luigi Bertoli Menezes** · [GitHub](https://github.com/luigimenezes13) · [LinkedIn](https://www.linkedin.com/in/luigi-b-943708141/) · [Lattes](http://lattes.cnpq.br/2817187156349675)
 
----
-
-## Princípios de engenharia
-
-O código segue **DDD**, **Clean Architecture**, **SOLID** e **Object
-Calisthenics**: domínio independente de framework, dependências apontando para
-dentro, regras de negócio nas entidades/agregados e adapters isolando I/O.
+</div>
