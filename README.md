@@ -197,7 +197,7 @@ O domínio não importa nada de `app` nem de `infra`. Por isso, as regras são t
 
 ```bash
 pnpm test               # domínio e aplicação, em memória
-pnpm test:integration   # repositórios, com o PostgreSQL do Docker
+pnpm test:integration   # repositórios e fluxo de eventos, com o Docker no ar
 ```
 
 ### O sistema completo
