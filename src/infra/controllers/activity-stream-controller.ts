@@ -1,3 +1,5 @@
+import { type OutgoingHttpHeader } from 'node:http';
+
 import { type FastifyReply, type FastifyRequest } from 'fastify';
 import { inject, injectable } from 'inversify';
 import { z } from 'zod/v4';
@@ -31,6 +33,7 @@ export class ActivityStreamController extends FastifyController {
     reply.hijack();
     const raw = reply.raw;
 
+    this.forwardHeadersDecidedByPlugins(reply);
     raw.writeHead(200, {
       'Content-Type': 'text/event-stream',
       'Cache-Control': 'no-cache',
@@ -57,5 +60,11 @@ export class ActivityStreamController extends FastifyController {
 
     request.raw.on('close', cleanup);
     request.raw.on('error', cleanup);
+  }
+
+  private forwardHeadersDecidedByPlugins(reply: FastifyReply): void {
+    Object.entries(reply.getHeaders())
+      .filter((header): header is [string, OutgoingHttpHeader] => header[1] !== undefined)
+      .forEach(([name, value]) => reply.raw.setHeader(name, value));
   }
 }
