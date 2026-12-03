@@ -6,9 +6,7 @@ const SPOT_DEFINITIONS: ReadonlyArray<{
   code: string;
   row: number;
   column: number;
-}> = [
-  { id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', code: 'A', row: 1, column: 1 },
-];
+}> = [{ id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', code: 'A', row: 1, column: 1 }];
 
 async function seed(): Promise<void> {
   const environment = loadEnvironment();

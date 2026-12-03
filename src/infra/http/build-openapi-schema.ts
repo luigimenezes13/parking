@@ -77,7 +77,7 @@ function collapseNullableUnions(node: unknown): unknown {
     return collapsed;
   }
 
-  const { anyOf: _discarded, ...rest } = collapsed;
+  const rest = Object.fromEntries(Object.entries(collapsed).filter(([key]) => key !== 'anyOf'));
   return { ...nullable, ...rest };
 }
 

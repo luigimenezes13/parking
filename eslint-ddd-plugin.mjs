@@ -2,20 +2,36 @@ import path from 'node:path';
 
 const layerRules = {
   domain: {
-    forbidden: ['src/app/', 'src/infra/'],
+    forbidden: ['app', 'infra'],
     message: 'Domain layer cannot import from Application or Infrastructure layers.',
   },
   app: {
-    forbidden: ['src/infra/'],
+    forbidden: ['infra'],
     message: 'Application layer cannot import from Infrastructure layer.',
   },
 };
+
+const ALIAS_PATTERN = /^@(domain|app|infra)(\/|$)/;
 
 function getLayer(filename) {
   if (filename.includes('/src/domain/')) return 'domain';
   if (filename.includes('/src/app/')) return 'app';
   if (filename.includes('/src/infra/')) return 'infra';
   return null;
+}
+
+function resolveRelative(filename, source, forbidden) {
+  if (!source.startsWith('.')) return false;
+
+  const resolved = path.resolve(path.dirname(filename), source);
+  return resolved.includes(`/src/${forbidden}/`);
+}
+
+function isForbidden(filename, source, forbidden) {
+  const alias = ALIAS_PATTERN.exec(source);
+  if (alias) return alias[1] === forbidden;
+
+  return source.includes(`src/${forbidden}/`) || resolveRelative(filename, source, forbidden);
 }
 
 const dddLayerRule = {
@@ -34,38 +50,28 @@ const dddLayerRule = {
 
     if (!layer || !layerRules[layer]) return {};
 
+    function check(node) {
+      const source = node.source?.value;
+      if (typeof source !== 'string') return;
+
+      for (const forbidden of layerRules[layer].forbidden) {
+        if (!isForbidden(filename, source, forbidden)) continue;
+        context.report({
+          node,
+          messageId: 'forbiddenImport',
+          data: { message: layerRules[layer].message, source, layer },
+        });
+      }
+    }
+
     return {
-      ImportDeclaration(node) {
-        const source = node.source.value;
-        for (const forbidden of layerRules[layer].forbidden) {
-          if (source.includes(forbidden) || resolveRelative(filename, source, forbidden)) {
-            context.report({
-              node,
-              messageId: 'forbiddenImport',
-              data: {
-                message: layerRules[layer].message,
-                source,
-                layer,
-              },
-            });
-          }
-        }
-      },
+      ImportDeclaration: check,
+      ExportNamedDeclaration: check,
+      ExportAllDeclaration: check,
+      ImportExpression: check,
     };
   },
 };
-
-function resolveRelative(filename, source, forbidden) {
-  if (!source.startsWith('.')) return false;
-
-  try {
-    const dir = path.dirname(filename);
-    const resolved = path.resolve(dir, source);
-    return resolved.includes(forbidden.replace('src/', '/src/'));
-  } catch {
-    return false;
-  }
-}
 
 export default {
   rules: {
