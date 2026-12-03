@@ -207,9 +207,9 @@ pnpm test:integration   # repositórios e fluxo de eventos, com o Docker no ar
 | **Parking** (este repositório) | Regras, estado, eventos e API | TypeScript, Fastify, Kysely, Prisma, InversifyJS |
 | Vehicle Service | Captura na borda, confirmação e votação | Python, FastAPI, picamera2 |
 | Recognition Service | Detecção do veículo e leitura da placa | Python, FastAPI, YOLOv8, PaddleOCR |
-| Parking Manager | Painel web | React, Vite, React Query, Tailwind |
+| [Parking Manager](https://github.com/luigimenezes13/parking-manager-frontend) | Painel web | React, Vite, React Query, Tailwind |
 
-Os outros três serviços ficam em repositórios separados, ainda não públicos.
+Cada serviço fica em um repositório próprio. Os de captura e reconhecimento ainda não são públicos.
 
 ## O trabalho acadêmico
 
