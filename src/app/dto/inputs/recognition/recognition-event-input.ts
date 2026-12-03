@@ -1,6 +1,6 @@
 import { z } from 'zod/v4';
 
-import { RequestDto } from '@infra/http/request-dto.ts';
+import { RequestDto } from '@app/dto/request-dto.ts';
 
 const baseSchema = z.object({
   plate: z.string().nullable(),

@@ -1,6 +1,6 @@
 import { z } from 'zod/v4';
 
-import { RequestDto } from '@infra/http/request-dto.ts';
+import { RequestDto } from '@app/dto/request-dto.ts';
 
 export const RegisterCameraRequestSchema = z.object({
   name: z.string().min(2).max(80),

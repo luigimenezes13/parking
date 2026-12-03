@@ -1,5 +1,3 @@
-import { type z } from 'zod/v4';
-
 export interface HttpExceptionDetail {
   code: string;
   message: string;
@@ -15,14 +13,6 @@ export class HttpException extends Error {
     this.name = 'HttpException';
     this.statusCode = statusCode;
     this.errors = errors;
-  }
-
-  static fromZod(error: z.ZodError): HttpExceptionDetail[] {
-    return error.issues.map((issue) => ({
-      code: issue.code,
-      message: issue.message,
-      path: issue.path,
-    }));
   }
 }
 

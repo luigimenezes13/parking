@@ -1,5 +1,4 @@
 export { FastifyController } from './fastify-controller.ts';
-export { RequestDto } from './request-dto.ts';
 export { RegisterController } from './register-controller.ts';
 export { HttpStatus, type HttpStatusCode } from './http-status.ts';
 export {

@@ -1,6 +1,6 @@
 import { z } from 'zod/v4';
 
-import { RequestDto } from '@infra/http/request-dto.ts';
+import { RequestDto } from '@app/dto/request-dto.ts';
 
 export const RegisterDriverRequestSchema = z.object({
   cnh: z.string().min(1).max(11),

@@ -6,7 +6,7 @@ import { TYPES } from '@app/dto/types.ts';
 import { activityEventPresenter } from '@infra/controllers/activity-event-presenter.ts';
 import { FastifyController } from '@infra/http/fastify-controller.ts';
 import { ApiOperation, ApiParamsSchema, ApiTag, Route } from '@infra/http/decorators/index.ts';
-import { type ActivityBroadcaster } from '@infra/realtime/activity-broadcaster.ts';
+import { type ActivityBroadcaster } from '@app/ports/activity-broadcaster.ts';
 
 const lotIdParamSchema = z.object({ lotId: z.uuid() });
 

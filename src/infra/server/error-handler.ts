@@ -5,10 +5,13 @@ import { ActiveSessionNotFoundError } from '@app/exceptions/recognition/active-s
 import { InvalidRecognitionPlateError } from '@app/exceptions/recognition/invalid-recognition-plate-error.ts';
 import { ParkingSpotNotFoundError } from '@app/exceptions/recognition/parking-spot-not-found-error.ts';
 import { HttpException } from '@infra/http/http-exception.ts';
+import { translateApplicationError } from '@infra/http/translate-application-error.ts';
 
 export function registerErrorHandler(server: FastifyInstance): void {
   server.setErrorHandler((rawError, request, reply) => {
-    const error = rawError instanceof Error ? rawError : new Error(String(rawError));
+    const error = translateApplicationError(
+      rawError instanceof Error ? rawError : new Error(String(rawError)),
+    );
 
     if (error instanceof HttpException) {
       request.log.error(

@@ -9,10 +9,8 @@ import {
   InProcessDomainEventBus,
 } from '@infra/events/in-process-domain-event-bus.ts';
 import { EnvParkingLotResolver } from '@infra/services/env-parking-lot-resolver.ts';
-import {
-  type ActivityBroadcaster,
-  InMemoryActivityBroadcaster,
-} from '@infra/realtime/activity-broadcaster.ts';
+import { type ActivityBroadcaster } from '@app/ports/activity-broadcaster.ts';
+import { InMemoryActivityBroadcaster } from '@infra/realtime/activity-broadcaster.ts';
 import { OfflineCameraSweeper } from '@infra/jobs/offline-camera-sweeper.ts';
 import { ExitConfirmationSweeper } from '@infra/jobs/exit-confirmation-sweeper.ts';
 

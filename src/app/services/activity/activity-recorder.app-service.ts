@@ -9,7 +9,7 @@ import {
   type ActivityTypeValue,
 } from '@domain/activity/value-objects/activity-type-vo.ts';
 import { type ActivityEventRepository } from '@domain/activity/repositories/activity-event-repository.ts';
-import { type ActivityBroadcaster } from '@infra/realtime/activity-broadcaster.ts';
+import { type ActivityBroadcaster } from '@app/ports/activity-broadcaster.ts';
 
 export interface DomainEventToActivityMapping {
   eventName: string;
