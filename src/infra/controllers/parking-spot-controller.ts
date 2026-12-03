@@ -9,6 +9,7 @@ import { UpdateParkingSpotMetadataUseCase } from '@app/usecases/parking-spot/upd
 import { DeactivateParkingSpotUseCase } from '@app/usecases/parking-spot/deactivate-parking-spot-usecase.ts';
 import { EnterSpotMaintenanceUseCase } from '@app/usecases/parking-spot/enter-spot-maintenance-usecase.ts';
 import { LeaveSpotMaintenanceUseCase } from '@app/usecases/parking-spot/leave-spot-maintenance-usecase.ts';
+import { ForceOccupySpotUseCase } from '@app/usecases/parking-spot/force-occupy-spot-usecase.ts';
 import {
   CreateParkingSpotRequest,
   CreateParkingSpotRequestSchema,
@@ -19,7 +20,16 @@ import {
   UpdateParkingSpotMetadataRequestSchema,
   type UpdateParkingSpotMetadataRequestDTO,
 } from '@app/dto/inputs/parking-spot/update-parking-spot-metadata-input.ts';
+import {
+  ForceOccupySpotRequest,
+  ForceOccupySpotRequestSchema,
+  type ForceOccupySpotRequestDTO,
+} from '@app/dto/inputs/parking-spot/force-occupy-spot-input.ts';
 import { parkingSpotPresenter } from '@infra/controllers/parking-spot-presenter.ts';
+import {
+  parkingSessionPresenter,
+  parkingSessionResponseSchema,
+} from '@infra/controllers/parking-session-presenter.ts';
 import { FastifyController } from '@infra/http/fastify-controller.ts';
 import {
   ApiBodySchema,
@@ -57,6 +67,7 @@ export class ParkingSpotController extends FastifyController {
   private readonly deactivateParkingSpot: DeactivateParkingSpotUseCase;
   private readonly enterSpotMaintenance: EnterSpotMaintenanceUseCase;
   private readonly leaveSpotMaintenance: LeaveSpotMaintenanceUseCase;
+  private readonly forceOccupySpot: ForceOccupySpotUseCase;
 
   constructor(
     @inject(CreateParkingSpotUseCase) createParkingSpot: CreateParkingSpotUseCase,
@@ -67,6 +78,7 @@ export class ParkingSpotController extends FastifyController {
     @inject(DeactivateParkingSpotUseCase) deactivateParkingSpot: DeactivateParkingSpotUseCase,
     @inject(EnterSpotMaintenanceUseCase) enterSpotMaintenance: EnterSpotMaintenanceUseCase,
     @inject(LeaveSpotMaintenanceUseCase) leaveSpotMaintenance: LeaveSpotMaintenanceUseCase,
+    @inject(ForceOccupySpotUseCase) forceOccupySpot: ForceOccupySpotUseCase,
   ) {
     super();
     this.createParkingSpot = createParkingSpot;
@@ -76,6 +88,7 @@ export class ParkingSpotController extends FastifyController {
     this.deactivateParkingSpot = deactivateParkingSpot;
     this.enterSpotMaintenance = enterSpotMaintenance;
     this.leaveSpotMaintenance = leaveSpotMaintenance;
+    this.forceOccupySpot = forceOccupySpot;
   }
 
   @ApiTag('ParkingSpots')
@@ -163,5 +176,19 @@ export class ParkingSpotController extends FastifyController {
     const { id } = request.params as { id: string };
     const spot = await this.leaveSpotMaintenance.execute({ parkingSpotId: id });
     return reply.status(200).send(parkingSpotPresenter.toResponse(spot));
+  }
+
+  @ApiTag('ParkingSpots')
+  @ApiOperation('Ocupar vaga manualmente')
+  @ApiParamsSchema(spotIdParamSchema)
+  @ApiBodySchema(ForceOccupySpotRequestSchema)
+  @ApiResponseSchema({ 200: parkingSessionResponseSchema })
+  @Route('post', '/parking-spots/:id/force-occupy')
+  async forceOccupySpotHandler(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+    const { id } = request.params as { id: string };
+    const body = request.body as Omit<ForceOccupySpotRequestDTO, 'parkingSpotId'>;
+    const dto = new ForceOccupySpotRequest({ parkingSpotId: id, ...body });
+    const session = await this.forceOccupySpot.execute(dto);
+    return reply.status(200).send(parkingSessionPresenter.toResponse(session));
   }
 }

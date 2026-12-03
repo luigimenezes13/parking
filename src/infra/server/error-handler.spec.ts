@@ -1,8 +1,19 @@
 import Fastify, { type FastifyInstance } from 'fastify';
 import { afterEach, describe, expect, it } from 'vitest';
 
+import { SpotNotFreeError } from '@domain/parking/errors/spot-not-free.ts';
+import { SessionAlreadyHasSpotError } from '@domain/parking/errors/session-already-has-spot.ts';
 import { RegisterCameraRequest } from '@app/dto/inputs/camera/register-camera-input.ts';
 import { registerErrorHandler } from '@infra/server/error-handler.ts';
+
+function serverThrowing(error: Error): FastifyInstance {
+  const server = Fastify();
+  registerErrorHandler(server);
+  server.post('/boom', async () => {
+    throw error;
+  });
+  return server;
+}
 
 describe('registerErrorHandler', () => {
   let server: FastifyInstance;
@@ -54,5 +65,21 @@ describe('registerErrorHandler', () => {
     const response = await postCamera({ name: 'Gate', streamUrl: 'http://cam.local/stream' });
 
     expect(response.statusCode).toBe(200);
+  });
+
+  it('should answer 409 when the spot is not free', async () => {
+    server = serverThrowing(new SpotNotFreeError('A'));
+
+    const response = await server.inject({ method: 'POST', url: '/boom' });
+
+    expect(response.statusCode).toBe(409);
+  });
+
+  it('should answer 409 when the session already holds a spot', async () => {
+    server = serverThrowing(new SessionAlreadyHasSpotError('session-id'));
+
+    const response = await server.inject({ method: 'POST', url: '/boom' });
+
+    expect(response.statusCode).toBe(409);
   });
 });

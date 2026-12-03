@@ -1,6 +1,8 @@
 import { type FastifyInstance } from 'fastify';
 
 import { DomainError } from '@domain/shared/errors/domain-error.ts';
+import { SpotNotFreeError } from '@domain/parking/errors/spot-not-free.ts';
+import { SessionAlreadyHasSpotError } from '@domain/parking/errors/session-already-has-spot.ts';
 import { ActiveSessionNotFoundError } from '@app/exceptions/recognition/active-session-not-found-error.ts';
 import { InvalidRecognitionPlateError } from '@app/exceptions/recognition/invalid-recognition-plate-error.ts';
 import { ParkingSpotNotFoundError } from '@app/exceptions/recognition/parking-spot-not-found-error.ts';
@@ -83,6 +85,9 @@ function mapStatus(error: Error): number {
     return 409;
   }
   if (error.name.includes('HasActive')) {
+    return 409;
+  }
+  if (error instanceof SpotNotFreeError || error instanceof SessionAlreadyHasSpotError) {
     return 409;
   }
   if (error instanceof DomainError) {

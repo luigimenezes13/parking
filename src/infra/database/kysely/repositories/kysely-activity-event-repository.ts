@@ -115,6 +115,7 @@ export class KyselyActivityEventRepository implements ActivityEventRepository {
     const manualActions =
       get('MANUAL_FORCE_FINISH') +
       get('MANUAL_FORCE_PLATE') +
+      get('MANUAL_FORCE_OCCUPY') +
       get('SPOT_MAINTENANCE_ON') +
       get('SPOT_MAINTENANCE_OFF');
 

@@ -1,4 +1,19 @@
+import { z } from 'zod/v4';
+
 import { type ParkingSession } from '@domain/parking/aggregates/parking-session/parking-session.ts';
+
+export const parkingSessionResponseSchema = z.object({
+  id: z.uuid(),
+  parkingLotId: z.uuid(),
+  vehicleId: z.uuid().nullable(),
+  licensePlate: z.string().nullable(),
+  spotId: z.uuid().nullable(),
+  spotCode: z.string().nullable(),
+  status: z.string(),
+  entryAt: z.string(),
+  spotReleasedAt: z.string().nullable(),
+  exitAt: z.string().nullable(),
+});
 
 export interface ParkingSessionResponse {
   id: string;

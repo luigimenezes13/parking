@@ -25,6 +25,7 @@ import { UpdateParkingSpotMetadataUseCase } from '@app/usecases/parking-spot/upd
 import { DeactivateParkingSpotUseCase } from '@app/usecases/parking-spot/deactivate-parking-spot-usecase.ts';
 import { EnterSpotMaintenanceUseCase } from '@app/usecases/parking-spot/enter-spot-maintenance-usecase.ts';
 import { LeaveSpotMaintenanceUseCase } from '@app/usecases/parking-spot/leave-spot-maintenance-usecase.ts';
+import { ForceOccupySpotUseCase } from '@app/usecases/parking-spot/force-occupy-spot-usecase.ts';
 import { GetParkingSessionByIdUseCase } from '@app/usecases/parking-session/get-parking-session-by-id-usecase.ts';
 import { ListActiveSessionsByLotUseCase } from '@app/usecases/parking-session/list-active-sessions-by-lot-usecase.ts';
 import { ListSessionsByVehicleUseCase } from '@app/usecases/parking-session/list-sessions-by-vehicle-usecase.ts';
@@ -102,6 +103,7 @@ export function configureUseCases(container: Container): void {
     .bind<LeaveSpotMaintenanceUseCase>(LeaveSpotMaintenanceUseCase)
     .toSelf()
     .inTransientScope();
+  container.bind<ForceOccupySpotUseCase>(ForceOccupySpotUseCase).toSelf().inTransientScope();
 
   // ParkingSession
   container

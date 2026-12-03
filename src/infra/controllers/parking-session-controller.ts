@@ -17,7 +17,10 @@ import {
   ForceFinishSessionRequestSchema,
   type ForceFinishSessionRequestDTO,
 } from '@app/dto/inputs/parking-session/force-finish-session-input.ts';
-import { parkingSessionPresenter } from '@infra/controllers/parking-session-presenter.ts';
+import {
+  parkingSessionPresenter,
+  parkingSessionResponseSchema,
+} from '@infra/controllers/parking-session-presenter.ts';
 import { FastifyController } from '@infra/http/fastify-controller.ts';
 import {
   ApiBodySchema,
@@ -31,19 +34,6 @@ import {
 const sessionIdParamSchema = z.object({ id: z.uuid() });
 const lotIdParamSchema = z.object({ lotId: z.uuid() });
 const vehicleIdParamSchema = z.object({ vehicleId: z.uuid() });
-
-const parkingSessionResponseSchema = z.object({
-  id: z.uuid(),
-  parkingLotId: z.uuid(),
-  vehicleId: z.uuid().nullable(),
-  licensePlate: z.string().nullable(),
-  spotId: z.uuid().nullable(),
-  spotCode: z.string().nullable(),
-  status: z.string(),
-  entryAt: z.string(),
-  spotReleasedAt: z.string().nullable(),
-  exitAt: z.string().nullable(),
-});
 
 @injectable()
 export class ParkingSessionController extends FastifyController {

@@ -10,6 +10,7 @@ import { InMemoryVehicleRepository } from '@app/tests/in-memory-repositories/in-
 import { InMemoryDomainEventPublisher } from '@app/tests/factories/in-memory-domain-event-publisher.ts';
 import { StaticParkingLotResolver } from '@app/tests/factories/static-parking-lot-resolver.ts';
 import { RegisterSpotOccupationAppService } from '@app/services/parking/register-spot-occupation.app-service.ts';
+import { VehicleParker } from '@app/services/parking/vehicle-parker.ts';
 import { InvalidRecognitionPlateError } from '@app/exceptions/recognition/invalid-recognition-plate-error.ts';
 import { ParkingSpotNotFoundError } from '@app/exceptions/recognition/parking-spot-not-found-error.ts';
 
@@ -28,13 +29,8 @@ function makeSetup(): Setup {
   const sessions = new InMemoryParkingSessionRepository();
   const publisher = new InMemoryDomainEventPublisher();
   const resolver = new StaticParkingLotResolver();
-  const service = new RegisterSpotOccupationAppService(
-    vehicles,
-    spots,
-    sessions,
-    resolver,
-    publisher,
-  );
+  const parker = new VehicleParker(vehicles, sessions, publisher);
+  const service = new RegisterSpotOccupationAppService(spots, resolver, parker, publisher);
   return { service, vehicles, spots, sessions, publisher, resolver };
 }
 

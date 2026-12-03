@@ -33,6 +33,7 @@ export const TYPES = {
   RegisterSpotReleaseAppService: Symbol('RegisterSpotReleaseAppService'),
   FinishParkingSessionAppService: Symbol('FinishParkingSessionAppService'),
   ActivityRecorderAppService: Symbol('ActivityRecorderAppService'),
+  VehicleParker: Symbol('VehicleParker'),
 
   // Messaging
   RecognitionEventPublisher: Symbol('RecognitionEventPublisher'),

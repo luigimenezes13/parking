@@ -63,6 +63,11 @@ const MAPPINGS: ReadonlyArray<DomainEventToActivityMapping> = [
     occurredAt: (p) => coerceDate(p.performedAt),
   },
   {
+    eventName: 'parking.manual.force-occupy-performed',
+    type: 'MANUAL_FORCE_OCCUPY',
+    occurredAt: (p) => coerceDate(p.performedAt),
+  },
+  {
     eventName: 'parking.spot.maintenance-started',
     type: 'SPOT_MAINTENANCE_ON',
     occurredAt: (p) => coerceDate(p.startedAt),
